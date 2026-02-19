@@ -64,6 +64,41 @@
         nav ul li a:hover {
             color: var(--primary-color);
         }
+        /* Add this to your existing CSS */
+.menu-icon {
+    display: none; /* Hidden by default on desktop */
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: var(--primary-color);
+}
+
+/* Update your Mobile Responsive Media Query */
+@media (max-width: 768px) {
+    .menu-icon {
+        display: block; /* Show hamburger on mobile */
+    }
+
+    nav ul {
+        display: none; /* Hide links initially */
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: var(--white);
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        padding: 20px 0;
+        text-align: center;
+    }
+
+    nav ul.active {
+        display: flex; /* Show links when "active" class is added */
+    }
+
+    nav ul li {
+        margin: 15px 0;
+    }
+}
 
         /* Hero Section */
         .hero {
@@ -208,15 +243,18 @@
 </head>
 <body>
 
-    <nav>
-        <div class="logo">Saksham.</div>
-        <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+<nav>
+    <div class="logo">Saksham.</div>
+    <div class="menu-icon" onclick="toggleMenu()">
+        <i class="fas fa-bars"></i>
+    </div>
+    <ul id="nav-menu">
+        <li><a href="#home" onclick="toggleMenu()">Home</a></li>
+        <li><a href="#about" onclick="toggleMenu()">About</a></li>
+        <li><a href="#skills" onclick="toggleMenu()">Skills</a></li>
+        <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
+    </ul>
+</nav>
 
     <section id="home" class="hero">
         <div class="hero-content">
@@ -282,7 +320,17 @@
     <footer>
         <p>&copy; 2026 Saksham Tyagi. Built with passion.</p>
     </footer>
+    <script>
+    function toggleMenu() {
+        const menu = document.getElementById('nav-menu');
+        // Only toggle if we are on a mobile screen
+        if (window.innerWidth <= 768) {
+            menu.classList.toggle('active');
+        }
+    }
+</script>
 
 </body>
 
 </html>
+
